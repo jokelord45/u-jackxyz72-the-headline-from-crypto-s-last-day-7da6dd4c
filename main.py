@@ -13,14 +13,24 @@ import sys
 # The headline, written by hand for this bounty. Dark humor, veteran
 # newspaper-editor voice: crypto's obituary, filed like any other death
 # notice — except the mourners all got out in time.
-HEADLINE = "CRYPTO DIES PEACEFULLY IN ITS SLEEP, SURROUNDED BY LOVED ONES WHO SOLD EARLY"
+#
+# It is assembled from two named parts so the structure reads like a
+# real obituary lede: the death notice itself, then the kicker that
+# carries the joke. The assembled text is the headline, unchanged.
+LEAD_CLAUSE = "CRYPTO DIES PEACEFULLY IN ITS SLEEP"
+KICKER_CLAUSE = "SURROUNDED BY LOVED ONES WHO SOLD EARLY"
 
 MAX_CHARS = 200
 
 
+def build_headline() -> str:
+    """Join the lead and kicker clauses into the full headline."""
+    return f"{LEAD_CLAUSE}, {KICKER_CLAUSE}"
+
+
 def headline_text() -> str:
     """Return the headline after enforcing the bounty gate."""
-    line = HEADLINE.strip()
+    line = build_headline().strip()
     if not line:
         raise ValueError("headline is empty")
     if len(line) > MAX_CHARS:
